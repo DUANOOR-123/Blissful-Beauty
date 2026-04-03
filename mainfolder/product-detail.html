@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Blissful Beauty</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#f2b8d1',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<script>
+    // Global state for size
+    window.selectedSize = 'Standard';
+
+    function selectSize(btn, size) {
+        window.selectedSize = size;
+        document.querySelectorAll('.size-btn').forEach(b => {
+            b.classList.remove('border-2', 'border-primary-pink', 'bg-primary-pink/20', 'text-gray-800');
+            b.classList.add('border', 'border-gray-300', 'text-gray-600');
+        });
+        btn.classList.remove('border', 'border-gray-300', 'text-gray-600');
+        btn.classList.add('border-2', 'border-primary-pink', 'bg-primary-pink/20', 'text-gray-800', 'size-btn');
+    }
+</script>
+
+<body class="text-gray-800 bg-white font-poppins">
+
+    <!-- Loading State -->
+    <div id="loading-spinner" class="fixed inset-0 bg-white z-[100] flex items-center justify-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-primary-pink"></div>
+    </div>
+
+
+    <!-- Navbar for Large Screens -->
+    <nav class="hidden lg:flex items-center justify-between bg-primary-pink py-5">
+        <div class="flex items-center space-x-5 ml-5">
+            <a href="https://api.whatsapp.com/send/?phone=%2B923331371383&text&type=phone_number&app_absent=0"
+                target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/whatsapp.png?v=1732087575"
+                    alt="WhatsApp" class="w-6 h-6">
+            </a>
+            <a href="https://www.facebook.com/blissfulbeautypakistan?mibextid=ZbWKwL" target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/facebook.png?v=1732087575"
+                    alt="Facebook" class="w-6 h-6">
+            </a>
+            <a href="https://www.instagram.com/blissfulbeautypakistan/" target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/Insta.png?v=1732087575" alt="Instagram"
+                    class="w-6 h-6">
+            </a>
+        </div>
+        <div>
+            <h2 class="font-poppins text-lg text-white font-semibold tracking-wider">Flat 15% OFF ON BUNDLES</h2>
+        </div>
+        <div class="w-54 mr-5">
+            <div class="relative">
+                <input type="text" placeholder="Search..."
+                    class="w-full rounded-full border border-gray-300 bg-white py-2 pl-4 pr-10 text-sm text-gray-800 focus:border-gray-500 focus:ring-2 focus:ring-gray-500 outline-none" />
+                <button type="submit"
+                    class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navbar for Small Screens -->
+    <nav class="flex lg:hidden items-center justify-center bg-primary-pink py-3 shadow-md">
+        <h2 class="font-poppins text-sm text-white font-medium">Flat 50% OFF</h2>
+    </nav>
+
+    <!-- Main Navigation Links (Simplified for reliability) -->
+    <nav class="hidden lg:flex bg-white p-6 flex-col items-center shadow-sm border-b border-gray-100">
+        <div class="flex items-center mb-4">
+            <a href="index.html">
+                <img src="https://shopblissfulbeauty.com/cdn/shop/files/FINAL_LOGO_T_2-01_1.png?v=1731915868&width=300"
+                    alt="Blissful Logo" class="w-24 h-34">
+            </a>
+        </div>
+        <div class="flex space-x-5">
+            <a href="index.html"><button
+                    class="bg-primary-pink text-white hover:underline px-4 py-2 rounded-lg">Home</button></a>
+            <a href="./shopall.html"><button
+                    class="bg-primary-pink text-white hover:underline px-4 py-2 rounded-lg">Shop All</button></a>
+            <!-- Simplified standard links for robust navigation -->
+            <a href="./serums.html"><button
+                    class="bg-primary-pink text-white hover:underline px-4 py-2 rounded-lg">Serums</button></a>
+            <a href="./toners.html"><button
+                    class="bg-primary-pink text-white hover:underline px-4 py-2 rounded-lg">Toners</button></a>
+            <!-- Admin Panel -->
+            <a href="admin/login.html"><button
+                    class="bg-[#f2b8d1] text-white hover:underline px-4 py-2 rounded-lg font-bold">Admin
+                    Panel</button></a>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden flex items-center justify-between p-4 bg-white shadow-sm sticky top-0 z-50">
+        <div class="flex items-center">
+            <a href="index.html">
+                <img src="https://shopblissfulbeauty.com/cdn/shop/files/FINAL_LOGO_T_2-01_1.png?v=1731915868&width=300"
+                    alt="Logo" class="w-16">
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="text-gray-600"><i class="fas fa-home text-xl"></i></a>
+            <!-- Admin Icon (Mobile) -->
+            <a href="admin/login.html" class="text-gray-600"><i class="fas fa-lock text-xl"></i></a>
+            <a href="serums.html" class="text-gray-600"><i class="fas fa-arrow-left text-xl"></i></a>
+        </div>
+    </div>
+
+
+    <!-- Main Product Detail Section -->
+    <main class="max-w-7xl mx-auto px-4 py-8 md:py-16">
+
+        <div id="error-container" class="hidden text-center py-20">
+            <h2 class="text-2xl text-gray-800 font-bold">Product Not Found</h2>
+            <p class="text-gray-500 mt-2">We couldn't find the product you're looking for.</p>
+            <a href="serums.html" class="inline-block mt-4 bg-primary-pink text-white px-6 py-2 rounded-lg">Back to
+                Shop</a>
+        </div>
+
+        <section id="product-content"
+            class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 pb-12 md:pb-16 border-b border-gray-200">
+
+            <!-- LEFT SIDE: IMAGE -->
+            <div class="md:col-span-1">
+                <div class="relative overflow-hidden rounded-xl shadow-xl aspect-[4/5] md:aspect-[3/4] bg-gray-50">
+                    <img id="main-image" src="" alt="Product Image" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: DETAILS -->
+            <div class="md:col-span-1 space-y-7">
+                <!-- Title -->
+                <div class="space-y-2">
+                    <h1 id="product-title" class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+                        Product Title</h1>
+                    <div class="flex items-center text-sm">
+                        <span class="text-primary-pink space-x-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </span>
+                        <span class="ml-2 text-gray-500 font-medium">(5.0)</span>
+                    </div>
+                </div>
+
+                <!-- Description Snippet -->
+                <p id="product-description-short" class="text-gray-600 leading-relaxed text-base">
+                    Loading description...
+                </p>
+
+                <!-- Price -->
+                <div class="space-y-3">
+                    <div id="product-price" class="text-3xl font-extrabold text-gray-900">
+                        Rs. 0.00
+                    </div>
+                </div>
+
+                <!-- Size (Visual only for now) -->
+                <div class="space-y-3">
+                    <span class="font-semibold text-gray-700 block">Size (Universal):</span>
+                    <button
+                        class="px-5 py-2 text-sm border-2 border-primary-pink bg-primary-pink/20 rounded-lg font-medium text-gray-800 size-btn cursor-default">Standard</button>
+                </div>
+
+                <!-- Add to Cart -->
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-end space-x-4">
+                        <!-- Quantity (Visual) -->
+                        <div
+                            class="flex border border-gray-300 rounded-lg overflow-hidden w-full sm:w-auto flex-shrink-0 max-w-[120px] shadow-sm">
+                            <button class="px-3 py-2 text-gray-600 bg-gray-50 hover:bg-gray-200"
+                                onclick="updateQty(-1)"><i class="fas fa-minus"></i></button>
+                            <input type="text" id="qty" value="1"
+                                class="w-12 text-center text-lg border-x border-gray-300 text-gray-800 font-medium focus:outline-none"
+                                readonly>
+                            <button class="px-3 py-2 text-gray-600 bg-gray-50 hover:bg-gray-200"
+                                onclick="updateQty(1)"><i class="fas fa-plus"></i></button>
+                        </div>
+
+                        <button id="addToCartBtn"
+                            class="flex-grow flex items-center justify-center space-x-2 bg-primary-pink text-white text-base font-semibold py-3 px-6 rounded-lg hover:bg-pink-300 shadow-lg transition-colors transform hover:scale-[1.01]">
+                            <i class="fas fa-shopping-bag mr-2"></i> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Description & Details -->
+        <section id="details-section" class="hidden mt-16 bg-white sm:p-8">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-primary-pink pb-2 mb-4">Description
+                    </h3>
+                    <p id="product-description-full" class="text-gray-700 leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-primary-pink pb-2 mb-4">Shipping Info
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Standard shipping takes 3-5 business days. Free shipping on orders over Rs. 3000.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#f2b8d1] pt-16 pb-10 text-white font-poppins">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-xl font-bold tracking-widest uppercase mb-2">JOIN OUR COMMUNITY</h3>
+            <p class="mb-8 font-light">Stay clear, stay confident.</p>
+
+            <div class="border-t border-pink-400/30 pt-8 mt-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-left">
+                <div>
+                    <h4 class="font-bold mb-4">QUICK LINKS</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-gray-800">Home</a></li>
+                        <li><a href="shopall.html" class="hover:text-gray-800">Shop All</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">LEGAL</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gray-800">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">ADMINISTRATION</h4>
+                    <ul class="space-y-2">
+                        <li><a href="admin/login.html"
+                                class="hover:text-gray-800 font-bold bg-white/20 px-2 py-1 rounded inline-block">Admin
+                                Panel Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="mt-12 text-sm opacity-70">© 2024 Blissful Beauty. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentProduct = null;
+        let qty = 1;
+
+        function updateQty(change) {
+            qty += change;
+            if (qty < 1) qty = 1;
+            document.getElementById('qty').value = qty;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                showError();
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/products/${id}`);
+                if (!res.ok) throw new Error("Product not found");
+                currentProduct = await res.json();
+                renderProduct(currentProduct);
+            } catch (err) {
+                console.error(err);
+                showError();
+            }
+        });
+
+        function renderProduct(p) {
+            document.getElementById('loading-spinner').classList.add('hidden');
+            document.getElementById('product-content').classList.remove('hidden');
+            document.getElementById('product-content').classList.add('grid');
+            document.getElementById('details-section').classList.remove('hidden');
+
+            document.title = `${p.productName} - Blissful Beauty`;
+            document.getElementById('product-title').innerText = p.productName;
+            document.getElementById('product-price').innerText = `Rs. ${p.price}`;
+
+            // Description handling
+            const desc = p.description || "No description available.";
+            document.getElementById('product-description-short').textContent = desc.substring(0, 150) + (desc.length > 150 ? "..." : "");
+            document.getElementById('product-description-full').textContent = desc;
+
+            // Image
+            const imgUrl = p.image || 'https://placehold.co/500x600?text=No+Image';
+            document.getElementById('main-image').src = imgUrl;
+
+            // Cart & Buy Logic
+            document.getElementById('addToCartBtn').onclick = () => {
+                addToCart(p._id, getSelectedSize(), qty);
+            };
+
+            // Add Buy Now Button dynamically if not exists (or we can add to HTML)
+            // For now, let's create a wrapper or just append it.
+            // Actually, I'll update the HTML structure below via replacement if needed, 
+            // but for now I'll inject the logic assuming I can add the button or just reuse.
+            // Wait, the HTML for Buy Now isn't there. I should add it.
+            // I will add the logic here, and separately update the HTML to include the Buy Now button container.
+
+            // Let's assume there's a container.
+            const btnContainer = document.getElementById('addToCartBtn').parentElement;
+            // Check if Buy Now already exists
+            if (!document.getElementById('buyNowBtn')) {
+                const buyBtn = document.createElement('button');
+                buyBtn.id = 'buyNowBtn';
+                // Updated to Pink to match theme (was black)
+                buyBtn.className = "flex-grow flex items-center justify-center space-x-2 bg-[#f2b8d1] text-white text-base font-semibold py-3 px-6 rounded-lg hover:bg-pink-400 shadow-lg transition-colors transform hover:scale-[1.01] ml-4";
+                buyBtn.innerHTML = '<i class="fas fa-bolt mr-2"></i> BUY NOW';
+                buyBtn.onclick = () => buyNow(p._id, getSelectedSize(), qty);
+                btnContainer.appendChild(buyBtn);
+            }
+        }
+
+        function getSelectedSize() {
+            // If size selector exists
+            return window.selectedSize || 'Standard';
+        }
+
+        function showError() {
+            document.getElementById('loading-spinner').classList.add('hidden');
+            document.getElementById('error-container').classList.remove('hidden');
+        }
+
+        async function addToCart(id, size, quantity) {
+            const userId = localStorage.getItem('userId');
+            console.log("Adding to cart: ", { userId, id, size, quantity }); // Debug Log
+
+            if (!userId) {
+                alert("Please log in to add items to cart.");
+                window.location.href = 'index.html'; // Or login.html
+                return;
+            }
+
+            const btn = document.getElementById('addToCartBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+
+            try {
+                const res = await fetch(`${API_URL}/cart/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, productId: id, size, quantity })
+                });
+
+                console.log("Cart Response:", res.status); // Debug Log
+
+                if (res.ok) {
+                    const data = await res.json();
+                    console.log("Cart Data:", data); // Debug Log
+
+                    // Visual feedback - Pink
+                    btn.innerHTML = '<i class="fas fa-check mr-2"></i> ADDED!';
+                    btn.classList.remove('bg-primary-pink', 'hover:bg-pink-300');
+                    btn.classList.add('bg-pink-600', 'hover:bg-pink-700'); // Darker spin for success
+
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('bg-pink-600', 'hover:bg-pink-700');
+                        btn.classList.add('bg-primary-pink', 'hover:bg-pink-300');
+                    }, 2000);
+                } else {
+                    const data = await res.json();
+                    console.error("Cart Error:", data); // Debug Log
+                    alert(data.message || "Failed to add to cart.");
+                    btn.innerHTML = originalText;
+                }
+            } catch (error) {
+                console.error("Network Error:", error);
+                alert("Error connecting to server.");
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function buyNow(id, size, quantity) {
+            const userId = localStorage.getItem('userId');
+            console.log("Buy Now clicked: ", { userId, id, size, quantity }); // Debug Log
+
+            if (!userId) {
+                alert("Please log in to buy items.");
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const btn = document.getElementById('buyNowBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            try {
+                // 1. Add to Cart first
+                console.log("Step 1: Adding to Cart...");
+                let cartRes = await fetch(`${API_URL}/cart/add`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, productId: id, size, quantity })
+                });
+
+                if (!cartRes.ok) {
+                    const err = await cartRes.json();
+                    console.error("Failed to add to cart for Buy Now:", err);
+                    throw new Error(err.message || "Cart update failed");
+                }
+                console.log("Added to cart successfully.");
+
+                // 2. Place Order
+                console.log("Step 2: Placing Order...");
+                const res = await fetch(`${API_URL}/orders`, {
+                    method: 'POST', // This triggers "Buy Now" flow (Create Order from Cart)
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId, totalAmount: 0 }) // Backend calcs total
+                });
+
+                if (res.ok) {
+                    const orderData = await res.json();
+                    console.log("Order Placed:", orderData);
+                    alert("Order Placed Successfully! ID: " + orderData.orderId);
+                    // Ideally redirect to an Order Success page, but for now:
+                    window.location.href = 'serums.html';
+                } else {
+                    const data = await res.json();
+                    console.error("Order Failed:", data);
+                    alert("Failed to place order: " + data.message);
+                    btn.innerHTML = '<i class="fas fa-bolt mr-2"></i> BUY NOW';
+                }
+
+            } catch (error) {
+                console.error("Buy Now Error:", error);
+                alert("Error processing order: " + error.message);
+                btn.innerHTML = '<i class="fas fa-bolt mr-2"></i> BUY NOW';
+            }
+        }
+    </script>
+</body>
+
+</html>

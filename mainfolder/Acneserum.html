@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acne Serum - Complete Product Detail (Pure Tailwind)</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#f2b8d1',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+
+</head>
+<script>
+    // Global state for size
+    window.selectedSize = '30ml';
+
+    function selectSize(btn, size) {
+        window.selectedSize = size;
+        // Visual update
+        document.querySelectorAll('.size-btn').forEach(b => {
+            b.classList.remove('border-2', 'border-primary-pink', 'bg-primary-pink/20', 'text-gray-800');
+            b.classList.add('border', 'border-gray-300', 'text-gray-600');
+        });
+        btn.classList.remove('border', 'border-gray-300', 'text-gray-600');
+        btn.classList.add('border-2', 'border-primary-pink', 'bg-primary-pink/20', 'text-gray-800', 'size-btn');
+    }
+</script>
+
+<body class=" text-gray-800 bg-white">
+
+    <!-- Navbar for Large Screens -->
+    <nav class="hidden lg:flex items-center justify-between bg-primary-pink py-5">
+        <!-- Social Icons -->
+        <div class="flex items-center space-x-5 ml-5">
+            <a href="https://api.whatsapp.com/send/?phone=%2B923331371383&text&type=phone_number&app_absent=0"
+                target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/whatsapp.png?v=1732087575"
+                    alt="WhatsApp" class="w-6 h-6 rounded-full shadow-md">
+            </a>
+            <a href="https://www.facebook.com/blissfulbeautypakistan?mibextid=ZbWKwL" target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/facebook.png?v=1732087575"
+                    alt="Facebook" class="w-6 h-6 rounded-full shadow-md">
+            </a>
+            <a href="https://www.instagram.com/blissfulbeautypakistan/" target="_blank">
+                <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/Insta.png?v=1732087575" alt="Instagram"
+                    class="w-6 h-6 rounded-full shadow-md">
+            </a>
+        </div>
+
+        <!-- Middle Text -->
+        <div>
+            <h2 class="font-poppins text-lg text-white font-semibold tracking-wider">Flat 15% OFF ON BUNDLES</h2>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="w-54 mr-5">
+            <div class="relative">
+                <input type="text" placeholder="Search..."
+                    class="w-full rounded-full border border-gray-300 bg-white py-2 pl-4 pr-10 text-sm text-gray-800 shadow-inner
+                            focus:border-gray-500 focus:ring-2 focus:ring-gray-500 outline-none transition duration-150" />
+                <button type="submit"
+                    class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navbar for Small & Medium Screens -->
+    <nav class="flex lg:hidden items-center justify-center bg-primary-pink py-3 shadow-md">
+        <h2 class="font-poppins text-sm text-white font-medium">Flat 50% OFF</h2>
+    </nav>
+
+    <!-- Main Navbar (Mobile Only) -->
+    <div class="relative">
+
+        <!-- ========== MENU TOGGLE (PEER) ========== -->
+        <input type="checkbox" id="menu-toggle" class="hidden peer/menu">
+        <!-- ========== Category TOGGLE (PEER) ========== -->
+        <input type="checkbox" id="category-toggle" class="hidden peer/category">
+        <!-- ========== Skin TOGGLE (PEER) ========== -->
+        <input type="checkbox" id="skin-toggle" class="hidden peer/skin">
+        <!-- ========== SEARCH TOGGLE (PEER) ========== -->
+        <input type="checkbox" id="search-toggle" class="hidden peer/search">
+        <!-- ========== SHOPPING TOGGLE (PEER) ========== -->
+        <input type="checkbox" id="shopping-toggle" class="hidden peer/shopping">
+
+
+        <!-- ================== OVERLAYS ================== -->
+        <!-- Overlay for menu/search/shopping (Hidden by default, shown when peer is checked) -->
+        <label for="menu-toggle"
+            class="fixed inset-0 bg-black bg-opacity-30 hidden peer-checked/menu:block z-40"></label>
+        <label for="search-toggle"
+            class="fixed inset-0 bg-black bg-opacity-30 hidden peer-checked/search:block z-40"></label>
+        <label for="shopping-toggle"
+            class="fixed inset-0 bg-black bg-opacity-30 hidden peer-checked/shopping:block z-40"></label>
+        <label for="category-toggle"
+            class="fixed inset-0 bg-black bg-opacity-40 hidden peer-checked/category:block z-50"></label>
+        <label for="skin-toggle"
+            class="fixed inset-0 bg-black bg-opacity-40 hidden peer-checked/skin:block z-50"></label>
+
+
+        <!-- Top Navbar (Visible on Mobile) -->
+        <div class="lg:hidden flex items-center justify-between mt-[15px] mx-5 z-30 relative">
+
+            <!-- Menu Icon -->
+            <label for="menu-toggle" class="cursor-pointer p-2 rounded-full hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </label>
+
+            <!-- Logo -->
+            <div>
+                <img src="https://shopblissfulbeauty.com/cdn/shop/files/FINAL_LOGO_T_2-01_1.png?v=1731915868&width=300"
+                    alt="Blissful Logo" class="w-24 h-24">
+            </div>
+
+            <!-- Search + Cart -->
+            <div class="flex items-center space-x-8">
+                <!-- Search Icon -->
+                <label for="search-toggle" class="cursor-pointer p-2 rounded-full hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+                </label>
+                <!-- Cart Icon -->
+                <label for="shopping-toggle"
+                    class="cursor-pointer p-2 rounded-full hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                </label>
+            </div>
+        </div>
+
+
+        <!-- ========== SIDEBAR MENU (Uses peer/menu) ========== -->
+        <ul
+            class="fixed top-0 left-0 w-80 h-full bg-white shadow-xl transform -translate-x-full peer-checked/menu:translate-x-0 transition-transform duration-300 ease-in-out z-50 p-5 space-y-3 overflow-y-auto">
+            <li class="py-2 text-xl font-bold text-gray-900 border-b border-gray-200 mb-3">Menu</li>
+            <li><a href="#"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg block text-center font-medium shadow-md">Home</a>
+            </li>
+            <li><a href="./shopall.html"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg block text-center font-medium shadow-md">Shop
+                    All</a>
+            </li>
+            <li>
+                <label for="category-toggle"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg flex justify-between items-center cursor-pointer font-medium shadow-md">
+                    <span>Shop by Category</span><i class="fas fa-chevron-right text-sm"></i>
+                </label>
+            </li>
+            <li>
+                <label for="skin-toggle"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg flex justify-between items-center cursor-pointer font-medium shadow-md">
+                    <span>Shop by Skin Concern</span><i class="fas fa-chevron-right text-sm"></i>
+                </label>
+            </li>
+            <li><a href="./bundles.html"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg block text-center font-medium shadow-md">Bundles</a>
+            </li>
+            <li><a href="./about.html"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg block text-center font-medium shadow-md">About
+                    Us</a></li>
+            <li><a href="./contact.html"
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-3 rounded-lg block text-center font-medium shadow-md">Contact
+                    Us</a></li>
+            <hr class="border-gray-200 my-3">
+            <li>
+                <a href="./index.html"
+                    class="flex items-center space-x-3 text-gray-700 hover:text-primary-pink transition-colors">
+                    <i class="fa-regular fa-circle-user text-xl"></i>
+                    <span class="font-medium">Sign In</span>
+                </a>
+            </li>
+            <!-- Mobile Logout -->
+            <li>
+                <a href="#" id="mobile-logout" onclick="logout()"
+                    class="flex items-center space-x-3 text-gray-700 hover:text-primary-pink transition-colors">
+                    <i class="fa-solid fa-right-from-bracket text-xl"></i>
+                    <span class="font-medium">Logout</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="./index.html"
+                    class="flex items-center space-x-3 text-gray-700 hover:text-primary-pink transition-colors">
+                    <i class="fa-solid fa-user-plus text-xl"></i>
+                    <span class="font-medium">Create an Account</span>
+                </a>
+            </li>
+            <hr class="border-gray-200 my-3">
+            <li
+                class="flex items-center space-x-3 text-gray-700 hover:text-primary-pink transition-colors cursor-pointer">
+                <i class="fa-regular fa-heart text-xl"></i><span class="font-medium">My Wish List</span>
+            </li>
+        </ul>
+
+
+        <!-- ========== SIDEBAR CATEGORY (Uses peer/category) ========== -->
+        <aside
+            class="fixed top-0 left-0 w-80 h-full bg-white shadow-xl transform -translate-x-full peer-checked/category:translate-x-0 transition-transform duration-300 ease-in-out z-[60] p-5 overflow-y-auto">
+            <div class="flex items-center justify-start mb-4 gap-4 border-b pb-3">
+                <!-- Back arrow (uses label to uncheck the category peer) -->
+                <label for="category-toggle"
+                    class="cursor-pointer text-2xl font-bold p-1 rounded-full hover:bg-gray-100 transition-colors"><i
+                        class="fas fa-chevron-left"></i></label>
+                <h2 class="text-lg text-gray-900 font-bold">Shop by Category</h2>
+            </div>
+            <nav class="space-y-2">
+                <a href="./toners.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Toners</a>
+                <hr class="border-gray-100">
+                <a href="./serums.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Serums</a>
+                <hr class="border-gray-100">
+                <a href="./mosturisers.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Moisturisers</a>
+                <hr class="border-gray-100">
+                <a href="./cleansers.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Cleansers</a>
+                <hr class="border-gray-100">
+                <a href="./sunscreens.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Sunscreen</a>
+                <hr class="border-gray-100">
+            </nav>
+        </aside>
+
+
+        <!-- ========== SIDEBAR SKIN (Uses peer/skin) ========== -->
+        <aside
+            class="fixed top-0 left-0 bg-white w-80 h-full shadow-xl transform -translate-x-full peer-checked/skin:translate-x-0 transition-transform duration-300 ease-in-out z-[70] p-5 overflow-y-auto">
+            <div class="flex items-center justify-start mb-4 gap-4 border-b pb-3">
+                <!-- Back arrow (uses label to uncheck the skin peer) -->
+                <label for="skin-toggle"
+                    class="cursor-pointer text-2xl font-bold p-1 rounded-full hover:bg-gray-100 transition-colors"><i
+                        class="fas fa-chevron-left"></i></label>
+                <h2 class="text-lg text-gray-900 font-bold">Shop by Skin Concern</h2>
+            </div>
+            <nav class="space-y-2">
+                <a href="./dehydartion&dryness.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Dehydration
+                    & Dryness</a>
+                <hr class="border-gray-100">
+                <a href="./dullness&uneventone.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Dullness
+                    & Uneven tone</a>
+                <hr class="border-gray-100">
+                <a href="./Breakouts&acne.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Breakouts
+                    & Acne</a>
+                <hr class="border-gray-100">
+                <a href="./texturepores&oilyskin.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Textures,
+                    Pores & Oily skin</a>
+                <hr class="border-gray-100">
+                <a href="./Darkspot&discoloration.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Darkspores
+                    & Discoloration</a>
+                <hr class="border-gray-100">
+                <a href="./healthyaging.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Healthy
+                    Aging</a>
+                <hr class="border-gray-100">
+                <a href="./Makeupremoving&deepcleaning.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Makeup
+                    Removing & Deep cleaning</a>
+                <hr class="border-gray-100">
+                <a href="./sunprotection.html"
+                    class="block px-4 py-2 hover:bg-primary-pink/10 rounded-lg text-gray-700 transition-colors font-medium">Sun
+                    Protection</a>
+                <hr class="border-gray-100">
+            </nav>
+        </aside>
+
+
+        <!-- ========== SIDEBAR SEARCH (Uses peer/search) ========== -->
+        <ul
+            class="fixed top-0 right-0 w-80 h-full bg-white shadow-xl transform translate-x-full peer-checked/search:translate-x-0 transition-transform duration-300 ease-in-out z-50 p-5 space-y-3">
+            <li class="py-2 text-xl font-bold text-gray-900 border-b border-gray-200 mb-3">Search</li>
+            <li>
+                <div class="relative">
+                    <input type="text" placeholder="Search..."
+                        class="w-full border border-gray-300 py-2 pl-4 pr-10 text-sm text-gray-800 rounded-lg focus:border-primary-pink focus:ring-1 focus:ring-primary-pink outline-none transition duration-150" />
+                    <button type="submit"
+                        class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </li>
+        </ul>
+
+
+        <!-- ========== SIDEBAR SHOPPING (Uses peer/shopping) ========== -->
+        <ul
+            class="fixed top-0 right-0 w-80 h-full bg-white shadow-xl transform translate-x-full peer-checked/shopping:translate-x-0 transition-transform duration-300 ease-in-out z-50 p-5 space-y-3">
+            <li class="py-2 text-xl font-bold text-gray-900 border-b border-gray-200 mb-3">Shopping cart</li>
+        </ul>
+    </div>
+
+
+    <!-- For larger screens (Logo and Nav Links) -->
+    <nav class="hidden lg:flex bg-white p-6 flex-col items-center shadow-sm border-b border-gray-100">
+        <!-- Logo -->
+        <div class="flex items-center mb-4">
+            <img src="https://shopblissfulbeauty.com/cdn/shop/files/FINAL_LOGO_T_2-01_1.png?v=1731915868&width=300"
+                alt="Blissful Logo" class="w-24 h-34">
+        </div>
+
+        <!-- Navbar Links -->
+        <div class="flex space-x-3">
+
+            <!-- Home -->
+            <a href="index.html"
+                class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">Home</a>
+
+            <!-- Shop All -->
+            <a href="./shopall.html"
+                class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">Shop
+                All</a>
+
+            <!-- Dropdowns (Group/Hover for desktop menus) -->
+            <div class="relative group inline-block">
+                <!-- Button -->
+                <button
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">
+                    Shop by Category
+                </button>
+
+                <!-- Dropdown -->
+                <div class="absolute left-0 top-full w-48 bg-white border border-gray-200 rounded-lg shadow-xl mt-2
+                        opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto
+                        transition-opacity duration-300 ease-in-out z-50">
+
+                    <a href="./toners.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white rounded-t-lg transition-colors">Toners</a>
+                    <a href="./serums.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Serums</a>
+                    <a href="./mosturisers.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Moisturisers</a>
+                    <a href="./cleansers.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Cleansers</a>
+                    <a href="./sunscreens.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white rounded-b-lg transition-colors">Sunscreen</a>
+                </div>
+            </div>
+
+            <div class="relative group inline-block">
+                <!-- Button -->
+                <button
+                    class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">
+                    Shop by Skin Concern
+                </button>
+
+                <!-- Dropdown -->
+                <div class="absolute left-0 top-full w-56 bg-white border border-gray-200 rounded-lg shadow-xl mt-2
+                    opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto
+                    transition-opacity duration-300 ease-in-out z-50">
+
+                    <a href="./dehydartion&dryness.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white rounded-t-lg transition-colors">Dehydration
+                        & Dryness</a>
+                    <a href="./dullness&uneventone.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Dullness
+                        & Uneven tone</a>
+                    <a href="./Breakouts&acne.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Breakouts
+                        & Acne</a>
+                    <a href="./texturepores&oilyskin.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Textures,
+                        Pores & Oily Skin</a>
+                    <a href="./Darkspot&discoloration.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Dark
+                        Spots & Discoloration</a>
+                    <a href="./healthyaging.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Healthy
+                        Aging</a>
+                    <a href="./Makeupremoving&deepcleaning.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white transition-colors">Makeup
+                        Removing & Deep Cleaning</a>
+                    <a href="./sunprotection.html"
+                        class="block px-4 py-2 text-gray-700 hover:bg-primary-pink hover:text-white rounded-b-lg transition-colors">Sun
+                        Protection</a>
+                </div>
+            </div>
+
+            <!-- Other Links -->
+            <a href="./bundles.html"
+                class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">Bundles</a>
+            <a href="./about.html"
+                class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">About
+                Us</a>
+            <a href="./contact.html"
+                class="bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors">Contact
+                Us</a>
+
+            <!-- Desktop Logout (Hidden by default, shown by JS) -->
+            <button id="nav-logout"
+                class="hidden bg-primary-pink text-white hover:bg-pink-300 px-4 py-2 rounded-lg font-medium shadow-md transition-colors border border-white/20">
+                Logout
+            </button>
+
+        </div>
+    </nav>
+
+
+    <!-- Main Product Detail Section -->
+    <main class="max-w-7xl mx-auto px-4 py-8 md:py-16">
+
+        <!-- Product Purchase Information (Image + Details) -->
+        <section
+            class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 pb-12 md:pb-16 border-b border-gray-200">
+
+            <!-- LEFT SIDE: IMAGE GALLERY -->
+            <div class="md:col-span-1 flex gap-4">
+
+                <!-- 1. Desktop Thumbnails (Vertical) - Hidden on Mobile -->
+                <!-- Note: To achieve highlighting purely with peer, the radio buttons would need to be siblings of the main image display AND the thumbnail list.
+                    Since that requires custom CSS sibling selectors (which is what you had), we must rely on a combination:
+                    - Inputs and Main Images are siblings (using friend's pattern).
+                    - Thumbnails are labels that change the state.
+                    - Thumbnail highlighting is achieved via a simple hover effect, as state highlighting across non-sibling containers requires custom CSS or JS. -->
+                <div class="hidden md:flex flex-col space-y-3 w-16 lg:w-20 flex-shrink-0">
+                    <label for="thumb-1" class="cursor-pointer">
+                        <img src="https://shopblissfulbeauty.com/cdn/shop/files/16_4baada09-1de9-4a47-afe0-e1f671b3dd43.jpg?v=1738904197"
+                            alt="Thumbnail 1"
+                            class="w-full h-16 lg:h-20 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                    </label>
+                    <label for="thumb-2" class="cursor-pointer">
+                        <img src="https://shopblissfulbeauty.com/cdn/shop/files/12_45d33b18-1d6b-4a82-8874-9831d481cf58.png?v=1738904197"
+                            alt="Thumbnail 2"
+                            class="w-full h-16 lg:h-20 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                    </label>
+                    <label for="thumb-3" class="cursor-pointer">
+                        <img src="https://shopblissfulbeauty.com/cdn/shop/files/13_0e064ecf-16cf-4115-b582-5f2d078d1289.png?v=1738904197"
+                            alt="Thumbnail 3"
+                            class="w-full h-16 lg:h-20 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                    </label>
+                    <label for="thumb-4" class="cursor-pointer">
+                        <img src="https://shopblissfulbeauty.com/cdn/shop/files/15_f164d236-3564-4118-b717-5e58441a86d6.png?v=1738904197"
+                            alt="Thumbnail 4"
+                            class="w-full h-16 lg:h-20 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                    </label>
+                </div>
+
+
+                <!-- 2. Main Image Display Area (Contains peers and their controlled content) -->
+                <div class="flex-grow relative overflow-hidden rounded-xl shadow-xl aspect-[4/5] md:aspect-[3/4]">
+                    <!-- Image 1 Controls (peer/thumb-1) -->
+                    <input type="radio" id="thumb-1" name="image-select" class="hidden peer/thumb-1" checked>
+                    <img id="img-1"
+                        src="https://shopblissfulbeauty.com/cdn/shop/files/16_4baada09-1de9-4a47-afe0-e1f671b3dd43.jpg?v=1738904197"
+                        alt="Acne Serum Main Image 1"
+                        class="w-full h-full object-cover absolute top-0 left-0 bg-white hidden peer-checked/thumb-1:block">
+
+                    <!-- Image 2 Controls (peer/thumb-2) -->
+                    <input type="radio" id="thumb-2" name="image-select" class="hidden peer/thumb-2">
+                    <img id="img-2"
+                        src="https://shopblissfulbeauty.com/cdn/shop/files/12_45d33b18-1d6b-4a82-8874-9831d481cf58.png?v=1738904197"
+                        alt="Acne Serum Main Image 2"
+                        class="w-full h-full object-cover absolute top-0 left-0 bg-white hidden peer-checked/thumb-2:block">
+
+                    <!-- Image 3 Controls (peer/thumb-3) -->
+                    <input type="radio" id="thumb-3" name="image-select" class="hidden peer/thumb-3">
+                    <img id="img-3"
+                        src="https://shopblissfulbeauty.com/cdn/shop/files/13_0e064ecf-16cf-4115-b582-5f2d078d1289.png?v=1738904197"
+                        alt="Acne Serum Main Image 3"
+                        class="w-full h-full object-cover absolute top-0 left-0 bg-white hidden peer-checked/thumb-3:block">
+
+                    <!-- Image 4 Controls (peer/thumb-4) -->
+                    <input type="radio" id="thumb-4" name="image-select" class="hidden peer/thumb-4">
+                    <img id="img-4"
+                        src="https://shopblissfulbeauty.com/cdn/shop/files/15_f164d236-3564-4118-b717-5e58441a86d6.png?v=1738904197"
+                        alt="Acne Serum Main Image 4"
+                        class="w-full h-full object-cover absolute top-0 left-0 bg-white hidden peer-checked/thumb-4:block">
+                </div>
+            </div>
+
+            <!-- 3. Mobile Thumbnails (Horizontal Scroll) - Hidden on Desktop -->
+            <div
+                class="mobile-thumb-controls flex md:hidden space-x-3 mt-4 overflow-x-auto whitespace-nowrap pb-2 col-span-1">
+                <label for="thumb-1" class="flex-shrink-0 cursor-pointer">
+                    <img src="https://shopblissfulbeauty.com/cdn/shop/files/16_4baada09-1de9-4a47-afe0-e1f671b3dd43.jpg?v=1738904197"
+                        alt="Mobile Thumbnail 1"
+                        class="w-16 h-16 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                </label>
+                <label for="thumb-2" class="flex-shrink-0 cursor-pointer">
+                    <img src="https://shopblissfulbeauty.com/cdn/shop/files/12_45d33b18-1d6b-4a82-8874-9831d481cf58.png?v=1738904197"
+                        alt="Mobile Thumbnail 2"
+                        class="w-16 h-16 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                </label>
+                <label for="thumb-3" class="flex-shrink-0 cursor-pointer">
+                    <img src="https://shopblissfulbeauty.com/cdn/shop/files/13_0e064ecf-16cf-4115-b582-5f2d078d1289.png?v=1738904197"
+                        alt="Mobile Thumbnail 3"
+                        class="w-16 h-16 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                </label>
+                <label for="thumb-4" class="flex-shrink-0 cursor-pointer">
+                    <img src="https://shopblissfulbeauty.com/cdn/shop/files/15_f164d236-3564-4118-b717-5e58441a86d6.png?v=1738904197"
+                        alt="Mobile Thumbnail 4"
+                        class="w-16 h-16 bg-white object-cover rounded-lg border-2 border-transparent transition-all duration-200 hover:border-primary-pink hover:shadow-md">
+                </label>
+            </div>
+
+            <!-- RIGHT SIDE: PRODUCT DETAILS -->
+            <div class="md:col-span-1 space-y-7">
+
+                <!-- Title and Rating -->
+                <div class="space-y-2">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">Acne Serum</h1>
+                    <div class="flex items-center text-sm">
+                        <span class="text-primary-pink space-x-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </span>
+                        <span
+                            class="ml-2 text-gray-500 hover:text-primary-pink cursor-pointer font-medium transition-colors">(120
+                            reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Product Description Snippet -->
+                <p class="text-gray-600 leading-relaxed text-base">
+                    Tackle stubborn acne, clear blackheads, and refine your pores with our powerful **Acne Serum**.
+                    Created with **1.5% Salicylic Acid, Glycolic Acid, and Niacinamide**. Helps reduce inflammation and
+                    promote healing of acne marks.
+                </p>
+
+                <!-- Price and Subtotal -->
+                <div class="space-y-3">
+                    <div class="text-3xl font-extrabold text-gray-900">
+                        Rs. 2,200.00
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="space-y-3">
+                    <span class="font-semibold text-gray-700 block">Size:</span>
+                    <div class="flex space-x-3">
+                        <button onclick="selectSize(this, '30ml')"
+                            class="size-btn px-5 py-2 text-sm border-2 border-primary-pink bg-primary-pink/20 rounded-lg font-medium text-gray-800 shadow-sm transition-all duration-200">
+                            30ml
+                        </button>
+                        <!-- Example of an unselected size -->
+                        <button onclick="selectSize(this, '50ml')"
+                            class="size-btn px-5 py-2 text-sm border border-gray-300 hover:border-primary-pink rounded-lg font-medium text-gray-600 hover:text-gray-800 transition-all duration-200 shadow-sm">
+                            50ml
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Purchase Options (Quantity, Cart, Wishlist) -->
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-end space-x-4">
+
+                        <!-- Quantity Selector -->
+                        <div
+                            class="flex border border-gray-300 rounded-lg overflow-hidden w-full sm:w-auto flex-shrink-0 max-w-[120px] shadow-sm">
+                            <button class="px-3 py-2 text-gray-600 bg-gray-50 hover:bg-gray-200 transition-colors"><i
+                                    class="fas fa-minus"></i></button>
+                            <input type="text" value="1"
+                                class="w-12 text-center text-lg border-x border-gray-300 text-gray-800 font-medium focus:outline-none"
+                                readonly>
+                            <button class="px-3 py-2 text-gray-600 bg-gray-50 hover:bg-gray-200 transition-colors"><i
+                                    class="fas fa-plus"></i></button>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button id="addToCart"
+                            class="flex-grow flex items-center justify-center space-x-2 bg-primary-pink text-white text-base font-semibold py-3 px-6 rounded-lg hover:bg-pink-300 shadow-lg transition-colors transform hover:scale-[1.01]">
+                            <i class="fas fa-shopping-bag mr-2"></i> ADD TO CART
+                        </button>
+
+                        <!-- Wishlist Button -->
+                        <button
+                            class="p-3 border border-gray-300 text-gray-600 rounded-lg hover:text-red-500 hover:border-red-500 w-12 h-12 flex items-center justify-center flex-shrink-0 transition-colors shadow-sm">
+                            <i class="far fa-heart text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Subtotal Display (Desktop/Tablet visibility) -->
+                    <div class="flex justify-between items-center text-lg pt-2 border-t border-gray-100">
+                        <span class="font-semibold text-gray-700">Subtotal:</span>
+                        <span class="font-bold text-gray-900">Rs. 2,200.00</span>
+                    </div>
+
+                    <!-- Buy Now Button -->
+                    <button id="buyNow"
+                        class="w-full text-white text-base font-semibold py-3 px-6 rounded-lg bg-primary-pink hover:bg-pink-300 shadow-md transition-all duration-300">
+                        BUY IT NOW
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Description and Info Tabs -->
+        <section class="mt-16 bg-white  sm:p-8 ">
+
+            <div class="max-w-4xl mx-auto space-y-12">
+
+                <!-- 1. Description -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-primary-pink pb-2 mb-4">Description
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Tackle stubborn acne, clear blackheads, and refine your pores with our powerful Acne Serum. Acne
+                        Serum is created from a carefully balanced blend of 1.5% Salicylic Acid, Glycolic Acid, and
+                        Niacinamide. This potent combination helps to exfoliate dead skin cells, clear congestion,
+                        reduce redness and control oil production. It is designed to be gentle yet effective, minimizing
+                        irritation while delivering maximum results. Regular use promotes a clearer, smoother, and more
+                        radiant complexion.
+                    </p>
+                </div>
+
+                <!-- 2. Ingredients -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-primary-pink pb-2 mb-4">Ingredients
+                    </h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 pl-4">
+                        <li>Aqua (Water)</li>
+                        <li>Salicylic Acid (1.5%) - **Peerless BHA**</li>
+                        <li>Niacinamide (Vitamin B3) - **Pore Refiner**</li>
+                        <li>Glycolic Acid (AHA) - **Gentle Exfoliant**</li>
+                        <li>Aloe Barbadensis Leaf Juice</li>
+                        <li>Sodium Hyaluronate (Hydrator)</li>
+                        <li>Phenoxyethanol (Preservative)</li>
+                    </ul>
+                </div>
+
+                <!-- 3. How to Use -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-primary-pink pb-2 mb-4">How to Use
+                    </h3>
+                    <ol class="list-decimal list-inside text-gray-700 space-y-2 pl-4">
+                        <li>Cleanse your face thoroughly with a gentle cleanser.</li>
+                        <li>Apply 2-3 drops of serum to your face, avoiding the eye area.</li>
+                        <li>Gently pat the serum into your skin until fully absorbed.</li>
+                        <li>Follow up with a non-comedogenic moisturizer.</li>
+                        <li>Use 1-2 times daily, starting with once a day until skin adjusts. **Always** use sunscreen
+                            during the day when using AHA/BHA products.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-----------------Last Section-------------------->
+    <script src="js/cart-logic.js"></script>
+    <!------------------------------------------------>
+
+    <!-- START: Main Footer Component -->
+    <!-- Footer uses the custom pink background color and Poppins font for titles -->
+    <footer class="bg-[#f2b8d1] pt-16">
+        <div class="container mx-auto px-6 lg:px-12">
+
+            <!-- Newsletter Signup Section: "GET LATEST STORIES" -->
+            <div class="max-w-xl mx-auto text-center pb-12 lg:pb-20">
+                <h3 class="text-xl font-bold font-poppins tracking-widest uppercase mb-2 text-white">GET LATEST STORIES
+                </h3>
+                <p class="text-lg font-poppins text-white font-light mb-8">
+                    Share store details, promotions, or brand content with your customers.
+                </p>
+                <form class="flex justify-center flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-2">
+                    <!-- Input field -->
+                    <input type="email" placeholder="Enter your email address" aria-label="Enter your email address"
+                        class="w-full sm:w-80 p-4 border border-gray-300 rounded-none focus:outline-none focus:ring-0 text-sm placeholder-gray-500">
+                    <!-- Submit button -->
+                    <button type="submit"
+                        class="w-full sm:w-28 p-4 bg-black text-white font-semibold text-sm rounded-none tracking-widest hover:bg-gray-800 transition duration-150">
+                        SUBMIT
+                    </button>
+                </form>
+            </div>
+
+            <!-- Main Content Grid: Logo, Quick Links, User Info, Contact Info -->
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pt-10 pb-16 lg:pb-20 border-t border-pink-400/30">
+
+                <!-- Column 1: Blissful Logo & Brand Name (Always Visible) -->
+                <div
+                    class="lg:col-span-1 flex flex-col items-start lg:items-start order-1 lg:order-1 col-span-full md:col-span-1">
+                    <!-- Logo: Image logo with URL provided by the user -->
+                    <img src="https://shopblissfulbeauty.com/cdn/shop/files/LOGO_420x.png?v=1732087575"
+                        alt="Blissful Beauty Logo" class="w-24 h-auto mb-2"
+                        onerror="this.onerror=null; this.src='https://placehold.co/96x96/f2b8d1/4a4a4a?text=BLISSFUL+LOGO'">
+
+                </div>
+
+                <!-- Column 2: Quick Links (Accordion on mobile, static on md+) -->
+                <div class="lg:col-span-1 order-2 lg:order-2 col-span-full md:col-span-1">
+
+                    <!-- 1. ACCORDION VIEW: Visible ONLY on small screens (mobile) -->
+                    <div class="md:hidden">
+                        <details>
+                            <!-- list-none hides the default marker in most modern browsers. -->
+                            <summary
+                                class="py-4 border-b border-pink-400/30 cursor-pointer flex justify-between items-center list-none">
+                                <h4 class="text-white font-bold font-poppins tracking-widest uppercase">
+                                    QUICK LINKS
+                                </h4>
+                                <!-- Plus icon is only visible here, on small screens -->
+                                <i class="fa-solid fa-plus text-white transition-transform duration-300"></i>
+                            </summary>
+
+                            <!-- Content (Toggled by <details> open/close state) -->
+                            <div class="pb-4 pt-1">
+                                <ul class="space-y-3 text-white text-sm">
+                                    <li><a href="#" class="hover:text-black transition">Home</a></li>
+                                    <li><a href="#" class="hover:text-black transition">Shop All</a></li>
+                                    <li><a href="./about" class="hover:text-black transition">About Us</a></li>
+                                    <li><a href="./contact.html" class="hover:text-black transition">Contact Us</a></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- 2. STATIC VIEW: Visible ONLY on medium screens and up (tablet/desktop) -->
+                    <div class="hidden md:block">
+                        <h4 class="text-white font-bold font-poppins tracking-widest uppercase mb-4">
+                            QUICK LINKS
+                        </h4>
+                        <!-- Content is always visible on MD+ -->
+                        <div class="pb-4 pt-1 lg:pt-0">
+                            <ul class="space-y-3 text-white text-sm">
+                                <li><a href="#" class="hover:text-black transition">Home</a></li>
+                                <li><a href="#" class="hover:text-black transition">Shop All</a></li>
+                                <li><a href="./about.html" class="hover:text-black transition">About Us</a></li>
+                                <li><a href="./contact.html" class="hover:text-black transition">Contact Us</a></li>
+                            </ul>
+                        </div>--
+                    </div>
+                </div>
+
+                <!-- Column 3: User Info (Accordion on mobile, static on md+) -->
+                <div class="lg:col-span-1 order-3 lg:order-3 col-span-full md:col-span-1">
+
+                    <!-- 1. ACCORDION VIEW: Visible ONLY on small screens (mobile) -->
+                    <div class="md:hidden">
+                        <details>
+                            <!-- list-none hides the default marker in most modern browsers. -->
+                            <summary
+                                class="py-4 border-b border-pink-400/30 cursor-pointer flex justify-between items-center list-none">
+                                <h4 class="text-white font-poppins font-bold tracking-widest uppercase">
+                                    USER INFO
+                                </h4>
+                                <!-- Plus icon is only visible here, on small screens -->
+                                <i class="fa-solid fa-plus text-white transition-transform duration-300"></i>
+                            </summary>
+
+                            <!-- Content (Toggled by <details> open/close state) -->
+                            <div class="pb-4 pt-1">
+                                <ul class="space-y-3 text-white text-sm">
+                                    <li><a href="#" class="hover:text-black transition">Privacy Policy</a></li>
+                                    <li><a href="#" class="hover:text-black transition">Terms Of Service</a></li>
+                                    <li><a href="#" class="hover:text-black transition">Refund Policy</a></li>
+                                    <li><a href="#" class="hover:text-black transition">Shipping Policy</a></li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- 2. STATIC VIEW: Visible ONLY on medium screens and up (tablet/desktop) -->
+                    <div class="hidden md:block">
+                        <h4 class="text-white font-poppins font-bold tracking-widest uppercase mb-4">
+                            USER INFO
+                        </h4>
+                        <!-- Content is always visible on MD+ -->
+                        <div class="pb-4 pt-1 lg:pt-0">
+                            <ul class="space-y-3 text-white text-sm">
+                                <li><a href="#" class="hover:text-black transition">Privacy Policy</a></li>
+                                <li><a href="#" class="hover:text-black transition">Terms Of Service</a></li>
+                                <li><a href="#" class="hover:text-black transition">Refund Policy</a></li>
+                                <li><a href="#" class="hover:text-black transition">Shipping Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Contact Info (Always Visible - No Accordion) -->
+                <!-- Contact info remains as a visible block, but also spans full width on small screens -->
+                <div class="lg:col-span-1 order-4 lg:order-4 col-span-full md:col-span-1">
+                    <div class="py-4 border-b border-pink-400/30 lg:border-none">
+                        <h4 class="text-white font-poppins font-bold tracking-widest uppercase mb-4">
+                            CONTACT INFO
+                        </h4>
+                        <ul class="space-y-4 text-white font-poppins text-sm">
+                            <!-- Location Detail - Font Awesome Icon -->
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-location-dot w-4 h-4 mr-3 mt-1"></i>
+                                <span>Lahore, Pakistan</span>
+                            </li>
+                            <!-- Phone Detail - Font Awesome Icon -->
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-phone w-4 h-4 mr-3 mt-1"></i>
+                                <span>+92 333 1371383</span>
+                            </li>
+                            <!-- Email Detail - Font Awesome Icon -->
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-envelope w-4 h-4 mr-3 mt-1"></i>
+                                <span>blissfulbeautypakistan@gmail.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright and Social Media Icons Section -->
+            <div class="border-t border-pink-400/30 pt-8 pb-4">
+                <!-- Social Icons (Centered) -->
+                <div class="flex justify-center space-x-4 mb-4">
+                    <!-- WhatsApp Icon (using image from your latest code snippet) -->
+                    <a href="https://api.whatsapp.com/send/?phone=%2B923331371383&text&type=phone_number&app_absent=0"
+                        target="_blank">
+                        <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/whatsapp.png?v=1732087575"
+                            alt="WhatsApp" class="w-6 h-6">
+                    </a>
+                    <!-- Facebook Icon (using image from your latest code snippet) -->
+                    <a href="https://www.facebook.com/blissfulbeautypakistan?mibextid=ZbWKwL" target="_blank">
+                        <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/facebook.png?v=1732087575"
+                            alt="Facebook" class="w-6 h-6">
+                    </a>
+                    <!-- Instagram Icon (using image from your latest code snippet) -->
+                    <a href="https://www.instagram.com/blissfulbeautypakistan/" target="_blank">
+                        <img src="https://cdn.shopify.com/s/files/1/0721/8639/6974/files/Insta.png?v=1732087575"
+                            alt="Instagram" class="w-6 h-6">
+                    </a>
+                </div>
+
+                <!-- Copyright Text (Centered) -->
+                <p class="text-xs text-white font-poppins text-center pb-4">
+                    "Designed & Developed By Potato Logics"
+                </p>
+                <div class="text-center pb-4">
+                    <a href="admin/login.html"
+                        class="text-pink-200 text-xs hover:text-white transition-colors underline">Admin Panel Login</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END: Main Footer Component -->
+
+
+
+
+</body>
+
+<!-- Add-to-Cart client script: posts product data to backend -->
+<!-- Legacy script removed -->
+
+</html>

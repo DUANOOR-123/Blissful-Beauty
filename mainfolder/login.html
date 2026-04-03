@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <!-- Google font link -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="./image/favicon.ico">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            /* Using Lato font */
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-[#fdf1ea] via-[#fbe3d0] to-[#f5c6b1]">
+    <!-- 🌸 Full screen soft peachy gradient background -->
+
+    <!-- 🍑 Decorative blurred circles for subtle aesthetic -->
+    <div
+        class="absolute top-24 left-16 w-48 h-48 rounded-full bg-gradient-to-tr from-[#f6bba7] via-[#f9d2c3] to-[#fde2d0] opacity-60 blur-xl">
+    </div>
+    <div
+        class="absolute bottom-40 right-20 w-56 h-56 rounded-full bg-gradient-to-tr from-[#f9c8b7] via-[#fbe0d2] to-[#fdf1ea] opacity-60 blur-xl">
+    </div>
+
+    <!-- 🌷 Inner box for form -->
+    <div class="relative z-10 bg-[#fffaf8]/70 backdrop-blur-md p-10 rounded-2xl shadow-lg w-96 border border-[#f9d2c3]">
+
+        <!-- Header Section -->
+        <header class="text-center mb-5">
+            <h1 class="text-3xl font-bold text-[#d97a6b]">Login</h1> <!-- Heading in soft clay-pink -->
+            <p class="text-sm text-[#c98b7b]">Welcome back!</p> <!-- Subtext -->
+        </header>
+
+        <!-- Login Form -->
+        <main>
+            <form id="loginForm"> <!-- Form handled by JS; posts to backend -->
+
+                <!-- Email -->
+                <p class="mb-4">
+                    <label for="email" class="block text-[#a76358] text-sm mb-1 font-medium">Email</label>
+                    <input type="email" id="email" placeholder="bint.ey.noor@gmail.com" required
+                        class="w-full p-2 border-2 border-[#f3c4b5] rounded-md focus:outline-none focus:ring-2 focus:ring-[#f5b8a2]" />
+                </p>
+
+                <!-- Password -->
+                <p class="mb-6">
+                    <label for="password" class="block text-[#a76358] text-sm mb-1 font-medium">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required
+                        class="w-full p-2 border-2 border-[#f3c4b5] rounded-md focus:outline-none focus:ring-2 focus:ring-[#f5b8a2]" />
+                </p>
+
+                <!-- Submit Button -->
+                <p>
+                    <input type="submit" value="Login"
+                        class="w-full bg-[#f3b8a1] hover:bg-[#e6a996] text-white font-semibold py-2 rounded-md cursor-pointer transition-all duration-300 shadow-sm" />
+                </p>
+            </form>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="mt-6 text-center">
+            <p class="text-[#a76358] text-sm">
+                Don't have an account?
+                <a href="index.html" class="text-[#d97a6b] hover:text-[#c96c5e] font-medium">Sign up</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // Stop page from reloading
+
+            const userData = {
+                email: document.getElementById('email').value.toLowerCase().trim(),
+                password: document.getElementById('password').value.trim()
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/api/users/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Store userId and email for session management
+                    localStorage.setItem('userId', result._id);
+                    localStorage.setItem('userEmail', result.email);
+                    localStorage.setItem('userName', result.fullName);
+
+                    alert('Login successful!');
+                    // Redirect to main site page
+                    window.location.href = 'mainfile.html';
+                } else {
+                    alert(result.message || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Something went wrong. Is the backend server running?');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
